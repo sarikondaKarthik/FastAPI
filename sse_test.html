@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SSE Test</title>
+</head>
+<body>
+
+    <h2>Live Server Messages</h2>
+
+    <div id="messages"></div>
+
+    <script>
+
+        const eventSource = new EventSource(
+            "http://127.0.0.1:8000/events/stream"
+        );
+
+        eventSource.addEventListener("ticket_update", function(event) { {
+
+            const messages = document.getElementById("messages");
+
+            const p = document.createElement("p");
+
+            p.textContent = event.data;
+
+            messages.appendChild(p);
+
+        });
+
+    </script>
+
+</body>
+</html>
