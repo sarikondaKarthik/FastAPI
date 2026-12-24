@@ -11,10 +11,16 @@ async def event_generator():
 
     while True:
 
+        ticket_data = {
+            "ticket_id": 101,
+            "status": "In Progress",
+            "message": "Your ticket has been assigned to an agent"
+        }
+
         yield {
             "event": "ticket_update",
             "id": str(count),
-            "data": f"Ticket update notification {count}"
+            "data": ticket_data
         }
 
         count += 1

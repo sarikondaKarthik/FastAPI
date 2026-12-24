@@ -1,7 +1,7 @@
 from sqlalchemy import Column, Integer, String, DateTime, Boolean
 from sqlalchemy.sql import func
 from app.database.connection import Base
-
+#this is used to store the data in mysql 
 class User(Base):
     __tablename__ = "users"
 

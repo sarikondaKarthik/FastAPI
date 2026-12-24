@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
     <title>SSE Test</title>
 </head>
 <body>
@@ -10,23 +11,31 @@
     <div id="messages"></div>
 
     <script>
-
         const eventSource = new EventSource(
             "http://127.0.0.1:8000/events/stream"
         );
 
-        eventSource.addEventListener("ticket_update", function(event) { {
+        eventSource.onopen = function() {
+            console.log("SSE connection opened.");
+        };
 
-            const messages = document.getElementById("messages");
+        eventSource.addEventListener("ticket_update", function(event) {
+            try {
+                const ticket = JSON.parse(event.data);
+                const messages = document.getElementById("messages");
+                const p = document.createElement("p");
 
-            const p = document.createElement("p");
+                p.textContent = `Ticket ID: ${ticket.ticket_id} | Status: ${ticket.status} | Message: ${ticket.message}`;
 
-            p.textContent = event.data;
-
-            messages.appendChild(p);
-
+                messages.appendChild(p);
+            } catch (error) {
+                console.error("Failed to parse ticket_update JSON:", event.data, error);
+            }
         });
 
+        eventSource.onerror = function(error) {
+            console.error("SSE error:", error);
+        };
     </script>
 
 </body>

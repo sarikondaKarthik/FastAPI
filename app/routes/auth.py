@@ -63,3 +63,4 @@ def agent_dashboard(current_user: User = Depends(require_role("agent"))):
         "user": current_user.full_name,
         "role": current_user.role
     }
+
